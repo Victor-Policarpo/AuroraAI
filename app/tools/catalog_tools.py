@@ -41,7 +41,7 @@ async def search_catalog(
         f"- [ID: {p.id}] {p.title} ({p.platform}) | R$ {p.price:.2f} | Status: {p.status}"
         for p in products
     ]
-    return "Jogos encontrados no catálogo:\n" + "\n".join(lines)
+    return "Games found in the catalog:\n" + "\n".join(lines)
 
 
 @tool

@@ -12,7 +12,7 @@ class PolicyQueryInput(BaseModel):
     )
     category: KnowledgeCategory = Field(
         default="all",
-        description="Category of the document to refine the search: 'refund' (reembolso/cancelamento), 'activation' (ativação Steam/Epic/GOG), 'payments' (formas de pagamento), or 'all'.",
+        description="Category of the document to refine the search: 'refund' (refund/cancellation), 'activation' (Steam/Epic/GOG activation), 'payments' (payment methods), or 'all'.",
     )
 
 
