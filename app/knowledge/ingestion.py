@@ -19,7 +19,7 @@ ALLOWED_EXTENSIONS = {".md", ".markdown", ".pdf"}
 def _get_db_engine() -> Engine:
     db_url = (os.getenv("DATABASE_URL") or "").strip()
     if not db_url:
-        raise ValueError("DATABASE_URL não definida no ambiente.")
+        raise ValueError("DATABASE_URL is not defined in the environment.")
     return create_engine(db_url)
 
 
