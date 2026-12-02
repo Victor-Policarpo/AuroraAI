@@ -8,11 +8,11 @@ KnowledgeCategory = Literal["all", "refund", "activation", "payments", "general"
 
 class PolicyQueryInput(BaseModel):
     topic_query: str = Field(
-        description="Pergunta ou termos-chave sobre regras da loja, reembolso, ativação de chave ou pagamentos."
+        description="A question or keywords related to store policies, refund, key activation, or payments."
     )
     category: KnowledgeCategory = Field(
         default="all",
-        description="Categoria do documento para refinar a busca: 'refund' (reembolso/cancelamento), 'activation' (ativação Steam/Epic/GOG), 'payments' (formas de pagamento) ou 'all'.",
+        description="Category of the document to refine the search: 'refund' (refund/cancellation), 'activation' (Steam/Epic/GOG activation), 'payments' (payment methods), or 'all'.",
     )
 
 
@@ -21,5 +21,13 @@ def consult_store_policies(
     topic_query: str,
     category: KnowledgeCategory = "all",
 ) -> str:
-    """Consulta a documentação oficial da Aurora sobre políticas de reembolso, cancelamento, ativação de chaves digitais e pagamentos."""
+    """
+    Consult the official Aurora store documentation regarding refund, cancellation, digital key activation, and payment policies.
+
+    Args:
+        topic_query (str): A question or keywords related to store policies, refund, key activation, or payments.
+        category (KnowledgeCategory): The category of the document to refine the search: 'refund' (refund/cancellation), 'activation' (Steam/Epic/GOG activation), 'payments' (payment methods), or 'all'.
+    Returns:
+        str: A summary of the relevant store policies based on the query and category.
+    """
     return search_store_policies(query=topic_query, category=category)
